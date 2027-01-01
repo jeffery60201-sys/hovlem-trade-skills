@@ -15,9 +15,16 @@ Run `node --test` in the repository root. No npm installation is needed. The fiv
 | [Evaluation](skills/agent-evaluation/run.test.js) | 9 | Wrong reuse, duplicate IDs, invalid evidence and incomplete output |
 | [Workflow](workflow.test.js) | 11 | Human review, selecting a different supplier and matching purchase amount |
 | [Cross-module checks](checks.test.js) | 8 | Instructions and links, page wiring, nonpositive margin, extra finish change and four email handoffs |
-| **Total** | **66** | **0 failed, 0 skipped** |
+| [Batch B](lab/score.test.js) | 10 | Conditional handoff, fixed baseline, separate practice, saved trial and invalid batches |
+| **Total** | **76** | **0 failed, 0 skipped** |
 
-## What was measured
+## Batch B · a real disagreement on synthetic data
+
+[Try the comparison](https://jeffery60201-sys.github.io/hovlem-trade-skills/lab/) or [read the case notes](lab/README.md). The original rule classified B01 as REQUOTE. The saved AI response picked OPTION. The reference decision is CLARIFY because the buyer's condition is unresolved. The revised reader pauses for clarification. On this fixed set of 12 new emails the original rules matched 8 decisions, revised rules matched 9, and one independent AI run matched 11. Only two model responses advanced to human RFQ review. B was used to refine the rule, so its results describe regression coverage only.
+
+A separate DOM simulation exercised the full practice sequence, revisiting a miss, export and reset. No human timing study or live customer sessions were performed.
+
+## Batch A and earlier checks
 
 **Saved trial.** The 12 fictional buyer emails, predetermined labels and one prior AI response batch are preserved in [fixtures.js](skills/agent-evaluation/fixtures.js). The original trial used an independent AI session that received only [the challenge](skills/agent-evaluation/challenge.txt). Replaying that batch through the new scorer passed 12 of 12 mechanical checks at the message level. The wrong-UNCHANGED count was 0 of 10 applicable messages. An intentionally incorrect first decision changes these to 11 of 12 and 1 of 10. Review notes never change those scores. The model version and decoding settings of the saved run were not recorded.
 
@@ -25,7 +32,7 @@ Run `node --test` in the repository root. No npm installation is needed. The fiv
 
 **Automatic checks are deliberately narrow.** The 12-example score concerns stored model outputs, not the English rules or overall production accuracy. The stricter validator can still hold a reply. For example M04 mentions both the withdrawn dual-LED request and the original single LED. M09 mixes two items. M12 includes instructions inside the buyer message. A person must inspect these conflicts. No throughput, financial savings or customer adoption is inferred.
 
-**UI coverage.** An additional local in-memory DOM exercise loaded the actual page scripts and checked all five sections, draft download, 50/45/33-day changes, old quotes, a supplier switch, document holds, review notes and report reset. This exercise is separate from the 66 shipped tests. The local browser preview timed out. Desktop and mobile screenshots were not verified in this run.
+**UI coverage.** An additional local in-memory DOM exercise loaded the actual page scripts and checked all five sections, draft download, 50/45/33-day changes, old quotes, a supplier switch, document holds, review notes and report reset. This exercise is separate from the original 66 tests. The local browser preview timed out. Desktop and mobile screenshots were not verified in this run.
 
 ## 驗收時要注意
 

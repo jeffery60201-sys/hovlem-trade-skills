@@ -25,7 +25,7 @@
   } else {
     root.TradeEval = factory(root.TradeFixtures);
   }
-})(globalThis, function (fixtures) {
+})(globalThis, function buildScorer(fixtures) {
   'use strict';
   // Snapshot the labels so trial edits cannot change their own scoring criteria.
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -103,5 +103,5 @@
     return report;
   }
 
-  return Object.freeze({sample,run});
+  return Object.freeze({sample,run,forBatch:buildScorer,isComplete:input=>!checkBatch(input).errors.length});
 });

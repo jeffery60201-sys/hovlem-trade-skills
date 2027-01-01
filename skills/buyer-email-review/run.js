@@ -45,19 +45,23 @@
     const ledFound=matches(/\b(one|single|two|dual|three|four|\d+)[ -]+(?:warm[- ]white +)?leds?\b/gi);
     const option=/option only|separate (?:price|quote)|alternative (?:price|quote)|what would|what if|for comparison/i.test(message);
     const change=/now approved|please (?:revise|change|move|switch|increase|reduce|update (?:your |the )?quot)|switch the finish|final quantity|confirmed change|we (?:are )?changing/i.test(message);
+    // A contingent change is not permission to start an RFQ. Keep explicit counts
+    // for the reviewer, but never let an unresolved condition reach REVIEW.
+    const conditional = change && /\b(?:if|unless|provided (?:that|we|you|the)|subject to|contingent (?:on|upon)|pending|only (?:after|once)|once (?:we|you|the|our)|as long as|assuming)\b/i.test(message);
     const same=/staying with|keep (?:our |the )?(?:current|original|existing)\b|no change to|leave .*unchanged/i.test(message);
     const unsafeNumbers=/\b(?:not|instead of|replacing|rather than|except)\s+\d|\d[.,]\d{1,2}\s*(?:unit|piece|pcs|lantern|led)|[-−–]\s*\d[\d,]*[ -]*(?:warm[- ]white +)?(?:units?|pieces?|pcs|lanterns?|leds?)\b|\d+\s*(?:to|[-–])\s*\d+[ -]*(?:warm[- ]white +)?(?:units?|pieces?|pcs|lanterns?|leds?)\b/i.test(numeric);
     const conflict=ambiguous||uncertain||unsafeNumbers||unitsFound.length>1||ledFound.length>1||
       (change&&(option||same))||[...unitsFound,...ledFound].some(v=>!amount(v));
     let decision='CLARIFY';
-    if(!conflict) decision=option?'OPTION':change?'REQUOTE':same?'UNCHANGED':'CLARIFY';
+    if(!conflict && !conditional) decision=option?'OPTION':change?'REQUOTE':same?'UNCHANGED':'CLARIFY';
     const units=conflict?null:unitsFound[0]??null;
     const leds=conflict?null:ledFound[0]??null;
     const replies={
       REQUOTE:'We’ll check revised pricing and timing with the factory and follow up with you.',
       OPTION:'We’ll check the alternative separately and leave the current order unchanged.',
       UNCHANGED:'Thanks for confirming. We’ll keep the original request on file for review.',
-      CLARIFY:ambiguous?'Which item number should we review?':/ship date|warehouse delivery/i.test(message)?
+      CLARIFY:ambiguous?'Which item number should we review?':conditional&&!conflict?
+        'Could you confirm whether the condition has been met and we should request a revised quote?':/ship date|warehouse delivery/i.test(message)?
         'Does the date refer to shipment from the factory or arrival at your warehouse?':
         /discrepancy|quantity/i.test(message)?'Could you confirm the final order quantity?':
         'Could you confirm the intended change and send the current specifications?'

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>買家來信判讀挑戰 · HOVLEM Trade Skills</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><div class="wrap bar"><a href="../index.html" class="logo"><b>HOVLEM</b>　/　Trade Skills</a><a href="https://github.com/jeffery60201-sys/hovlem-trade-skills/tree/main/lab">評測方法 ↗</a></div></header>
+<main class="wrap">
+<div class="eyebrow">BUYER EMAIL REVIEW　/　B</div>
+<h1>這封信，可以交給工廠改款嗎？</h1>
+<p class="intro">先判讀買家原信，再對照 AI、程式規則和參考答案。共 12 封模擬信，約 30 秒就能看完第一個案例。</p>
+<noscript>請啟用 JavaScript 進行判讀練習。</noscript>
+<div class="grid">
+<section class="card message" aria-label="來信">
+<div class="sectionhead"><strong id="qid"></strong><span>美國買家　/　LT-12</span></div>
+<blockquote id="email" lang="en"></blockquote>
+<p class="brief"><b>原訂單</b>　1,200 盞古銅色提燈，每盞一顆暖白燈。10 月 15 日前到倉，雙燈方案尚未核准。</p>
+<div id="explain" hidden><h2 id="why"></h2><p id="reason"></p>
+<details><summary>AI 引文與英文回信草稿</summary><p id="source" lang="en"></p><p id="reply" lang="en"></p></details></div>
+</section>
+<section class="card decision" aria-labelledby="task">
+<h2 id="task">你會怎麼處理？</h2>
+<div id="options">
+<button data-action="REQUOTE">正式改款，重詢價格</button>
+<button data-action="OPTION">另開選配試價</button>
+<button data-action="CLARIFY">先釐清，暫停詢價</button>
+<button data-action="UNCHANGED">保留原訂單</button>
+</div>
+<div id="result" hidden>
+<dl><dt>你的選擇</dt><dd id="pick"></dd><dt>舊規則</dt><dd id="old"></dd><dt>修正後規則</dt><dd id="current"></dd><dt>AI 原始判讀</dt><dd id="ai"></dd></dl>
+<p class="gate" id="gate"></p>
+<button id="next">下一封 →</button>
+</div>
+<p id="feedback" role="status"></p>
+</section>
+</div>
+<section class="track">
+<div class="sectionhead"><h2>信件清單</h2><span id="progress"></span></div>
+<div id="list" aria-label="選擇信件"></div>
+<div class="sectionhead controls"><span id="score"></span><div><button id="save" disabled>匯出紀錄 ↓</button><button id="reset">重設</button></div></div>
+</section>
+<section class="report" id="report" hidden tabindex="-1">
+<h2>同一組 12 封信，三種結果</h2>
+<p>每封只比對第一個處理決策。點信件編號可自行檢查，個人練習成績與固定評測分開。</p>
+<div id="stats"></div>
+<p id="limits"></p>
+<p><a href="challenge.txt">下載英文題目</a>　·　<a href="https://github.com/jeffery60201-sys/hovlem-trade-skills/blob/main/lab/README.md">重現評測與限制 ↗</a></p>
+</section>
+<footer>AI 回覆採用一次已保存的結果。此頁無即時推論、不寄信，作答只留在分頁中。<a href="../index.html">回到五項外貿任務 →</a></footer>
+</main>
+<script src="../skills/buyer-email-review/run.js"></script>
+<script src="../skills/agent-evaluation/fixtures.js"></script>
+<script src="../skills/agent-evaluation/run.js"></script>
+<script src="questions.js"></script>
+<script src="key.js"></script>
+<script src="baseline.js"></script>
+<script src="trial.js"></script>
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -8,6 +8,8 @@ A U.S. buyer asks about two LEDs on 1,200 lanterns. Is it a price check or an ap
 
 I drew on my work coordinating seasonal products for the U.S. market to design these decisions and acceptance checks. This is an independent, AI-assisted portfolio project. The order, suppliers, prices and messages are fictional.
 
+**[Try the 12-email review challenge](https://jeffery60201-sys.github.io/hovlem-trade-skills/lab/)** · The buyer says “if the store test passes.” The original rules and one AI response gave different answers. Both missed the condition. Choose your route and inspect [the recorded failure and fix](lab/README.md).
+
 ## Try it in a minute
 
 1. Choose **只問選配** and prepare a draft. The alternative stays separate. Switch back to **確認雙燈** to review a confirmed change. Confirm the source before generating an RFQ.
