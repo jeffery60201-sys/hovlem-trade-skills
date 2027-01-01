@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="從買手改規格、詢價、工廠比價到出貨文件。用五個外貿 Skills 核對 1,200 盞提燈的訂單。">
+<title>HOVLEM Trade Skills · 外貿接單實作</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap row"><a class="brand" href="./"><svg width="26" height="24" viewBox="0 0 38 34" aria-hidden="true"><path fill="#f4bf73" d="M7 2h10l-3 11h10l3-11h10l-7 30H20l3-12H13l-3 12H0z"/></svg>HOVLEM <span>Trade Skills</span></a>
+<div class="links"><a href="https://github.com/jeffery60201-sys/hovlem-trade-skills">GitHub ↗</a><button class="reset" id="reset">重新開始</button></div></div></header>
+<main class="wrap">
+<div class="intro"><div><small>LT-12　/　01 — 05　 ·　虛構交易演練</small><h1>買家要雙燈，原報價還能用嗎？</h1>
+<p>跟進 1,200 盞提燈，從第一封英文信到出貨前的最後一次核對。</p></div>
+<button class="light" id="report">下載本次紀錄 ↓</button></div>
+<nav aria-label="工作流程">
+<button data-step="0"><span>01</span>買家來信</button><button data-step="1"><span>02</span>工廠詢價</button><button data-step="2"><span>03</span>比價與毛利</button><button data-step="3"><span>04</span>三單核對</button><button data-step="4"><span>05</span>AI 評測</button>
+</nav>
+<noscript>請開啟 JavaScript 操作試題。頁面不會對外送出資料。</noscript>
+<div id="note" role="status" hidden></div>
+<section id="mail" class="pane">
+ <div class="panel"><div class="row"><small>BUYER INBOX</small><span class="tag">LT-12 · 美國線</span></div>
+ <h2>這封信是在問價，還是確認改款？</h2>
+ <div class="choices"><button data-mail="0">確認雙燈</button><button data-mail="1">只問選配</button><button data-mail="5">數量衝突</button><button data-mail="6">交期不明</button></div>
+ <label for="letter">買家原文</label><textarea id="letter" lang="en" rows="5" maxlength="1800" spellcheck="false"></textarea>
+ <p class="help">可改寫虛構英文信，系統會切換成本機規則。未上傳、未呼叫線上模型。</p>
+ <div class="reference"><b>原始需求　/　Rev A</b><p>單顆暖白 LED、仿古黃銅色、1,200 件。雙燈方案另有 B 版規格表。</p></div></div>
+ <div class="panel accent"><small id="mode"></small><h2 id="decision"></h2>
+ <div class="metrics"><div>件數<b id="units"></b></div><div>單件 LED<b id="leds"></b></div></div>
+ <h3>引文</h3><blockquote id="evidence" lang="en"></blockquote>
+ <h3>英文回信草稿</h3><p id="reply" lang="en"></p>
+ <p class="callout" id="mailHint"></p><button id="draft">已核對原信，起草詢價信 →</button></div>
+</section>
+<section id="rfq" class="pane" hidden>
+ <div class="panel"><small>REQUEST FOR QUOTATION</small><h2>把買家需求交給工廠</h2>
+ <p class="help">版次、色號、港口與期限取自獨立的模擬規格表。請先核對再傳送。本頁只會起草。</p>
+ <dl id="spec"></dl>
+ <div class="choices"><button data-days="50">50 天到倉</button><button data-days="45">45 天到倉</button><button data-days="33">33 天到倉</button></div>
+ <p class="callout" id="rfqHint"></p><button id="compare">檢查三家回價 →</button></div>
+ <div class="panel accent"><div class="row"><small>SUPPLIER DRAFT</small><button class="light" id="saveMail">下載草稿 ↓</button></div>
+ <h2 id="subject" lang="en"></h2><div id="body" class="letter" lang="en"></div></div>
+</section>
+<section id="price" class="pane wide" hidden>
+ <div class="panel"><div class="row"><small>SUPPLIER REVIEW　/　USD</small><span class="tag">FOB Yantian</span></div>
+ <h2>省下的成本，值得少掉的緩衝嗎？</h2>
+ <div class="choices"><button data-days="50">50 天到倉</button><button data-days="45">45 天到倉</button><button data-days="33">33 天到倉</button></div>
+ <div class="fields"><label>對外單價 USD <input id="sale" type="number" min="0.01" max="9999" step="0.01" value="8.75"></label>
+ <label><input type="checkbox" id="old"> Moss 僅回覆舊版</label></div>
+ <div class="offer-grid" id="offers"></div><p class="callout" id="costHint"></p>
+ <p class="help">模擬毛利率以銷售額為分母，成本包含貨款、運費、開辦費、包裝、稅費假設、保險、目的地費和售後預留。僅核對練習資料。</p>
+ </div>
+</section>
+<section id="docs" class="pane" hidden>
+ <div class="panel"><small>SHIPMENT CHECK</small><h2>採購單、發票和裝箱單對得上嗎？</h2>
+ <p id="selection"></p><dl id="ledger"></dl>
+ <div class="choices"><button data-problem="short">少裝一箱</button><button data-problem="cent">發票差一分</button><button data-problem="duplicate">重複發票</button><button data-problem="ok">全部相符</button></div>
+ <p class="help">此例每箱 12 盞。貨款按選定工廠的單價計算，其他成本分開管理。</p></div>
+ <div class="panel accent"><small>DOCUMENT REVIEW</small><h2 id="docStatus"></h2>
+ <div class="metrics"><div>訂購數<b id="ordered"></b></div><div>裝箱數<b id="packed"></b></div></div>
+ <ul id="issues"></ul><p class="callout" id="docHint"></p><button id="toEval">查看 AI 評測 →</button></div>
+</section>
+<section id="eval" class="pane" hidden>
+ <div class="panel"><small>EVALUATION　/　12 EMAILS</small><h2>一封判錯的信會改變什麼？</h2>
+ <p>重播上次保存的 AI 回覆，或故意將第一封信改判為「沿用原案」。兩次使用同一組參考答案。</p>
+ <div class="choices"><button data-trial="saved">原始回覆</button><button data-trial="fault">植入一次誤判</button></div>
+ <div class="metrics"><div>程式檢查通過<b id="passed"></b></div><div>錯誤沿用<b id="risks"></b></div></div>
+ <div id="testGrid"></div><p class="help">選題查看原信，另記人工意見。精確引文與格式檢查無法判斷商務風險。</p></div>
+ <div class="panel accent"><small id="caseID"></small><h2 id="trialStatus"></h2><blockquote id="trialMail" lang="en"></blockquote>
+ <p id="trialReason"></p><h3>模型回信草稿</h3><p id="trialReply" lang="en"></p>
+ <label for="reason">人工覆核理由</label><textarea id="reason" rows="2" maxlength="300" placeholder="例如，買家已確認改規格，需要重新詢價。"></textarea>
+ <div class="choices"><button id="accept">接受判讀</button><button id="reject">退回重查</button></div><p class="help" id="verdict" role="status"></p></div>
+</section>
+<footer><p>教學用途　·　只在本頁處理資料，重新整理後清除。不會寄信、採購或更動庫存。</p>
+<a href="https://github.com/jeffery60201-sys/hovlem-trade-skills/tree/main/skills">五個 SKILL.md 與原始碼 ↗</a></footer>
+</main>
+<script src="skills/buyer-email-review/run.js"></script>
+<script src="skills/rfq-generator/run.js"></script>
+<script src="skills/supplier-comparison/run.js"></script>
+<script src="skills/document-reconciliation/run.js"></script>
+<script src="skills/agent-evaluation/fixtures.js"></script>
+<script src="skills/agent-evaluation/run.js"></script>
+<script src="workflow.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

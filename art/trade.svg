@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="242" viewBox="0 0 1200 242" role="img" aria-labelledby="title desc">
+  <title id="title">HOVLEM Trade Skills</title>
+  <desc id="desc">Five trade workflows from buyer email to review. A technical illustration of the LT-12 revision B lantern shows two warm LEDs.</desc>
+  <defs>
+    <pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#91bcc2" stroke-opacity=".13"/>
+    </pattern>
+    <linearGradient id="veil" x1="0" x2="1">
+      <stop stop-color="#0c2635"/>
+      <stop offset=".34" stop-color="#0c2635" stop-opacity="0"/>
+      <stop offset=".92" stop-color="#0c2635" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0c2635" stop-opacity=".48"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#385358"/>
+      <stop offset=".38" stop-color="#193945"/>
+      <stop offset="1" stop-color="#183240"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop stop-color="#8c6f49"/>
+      <stop offset=".28" stop-color="#cba36a"/>
+      <stop offset=".52" stop-color="#f6d494"/>
+      <stop offset="1" stop-color="#977441"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff2be" stop-opacity=".92"/>
+      <stop offset=".21" stop-color="#ffc560" stop-opacity=".52"/>
+      <stop offset=".64" stop-color="#eab756" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#f8c660" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="242" fill="#0c2635"/>
+  <rect x="710" width="490" height="242" fill="url(#grid)"/>
+  <rect x="710" width="490" height="242" fill="url(#veil)"/>
+  <path d="M61 55h62" stroke="#e8bf7b" stroke-width="4"/>
+  <path d="M131 55h13" stroke="#67d8c9" stroke-width="4"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="57" y="132" font-size="62" font-weight="700" letter-spacing="-1.8" fill="#fff1d9">HOVLEM Trade Skills</text>
+    <text x="60" y="181" font-size="22" font-weight="500" fill="#72ded0" xml:space="preserve">Buyer email   /   RFQ   /   Cost   /   Shipment   /   Review</text>
+  </g>
+
+  <!-- Projection lines and dimension ticks -->
+  <g fill="none" stroke="#85b8bd" stroke-opacity=".65" stroke-width=".95">
+    <path d="M885 83h-57m57 122h-57m13-122v122"/>
+    <path d="M837 92l4-9 4 9m-8 104 4 9 4-9" stroke-linejoin="round"/>
+    <path d="M883 210v20m140-20v20m-140-9h140"/>
+    <path d="M892 217l-9 4 9 4m122-8 9 4-9 4" stroke-linejoin="round"/>
+    <path d="M847 145h209m-103-136v222" stroke-dasharray="12 4 2 4" opacity=".6"/>
+    <path d="M1001 65l20-20h133"/>
+  </g>
+  <g fill="#e9c387">
+    <circle cx="1001" cy="65" r="2.4"/>
+    <text x="1034" y="37" font-family="Consolas, 'Courier New', monospace" font-weight="bold" font-size="13" letter-spacing="1" xml:space="preserve">LT-12 · REV B</text>
+  </g>
+
+  <!-- Hanging loop, cap, punched vents, and folded roof -->
+  <g stroke="#ebc583" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M939 51c-6-4-10-10-10-17a24 19 0 0 1 48 0c0 7-4 13-10 17" stroke-width="2.2"/>
+    <path d="M943 50c-6-4-10-8-10-16a20 15 0 0 1 40 0c0 8-4 12-10 16" stroke-width=".9"/>
+    <path d="M934 51h38l-2-4h-34z" fill="#524a38"/>
+    <path d="M929 51h48v10h-48z" fill="#132b37" stroke-width="1.5"/>
+    <path d="M935 54v4m5-4v4m5-4v4m5-4v4m6-4v4m5-4v4m5-4v4m5-4v4" stroke-width="1.7"/>
+    <path d="M925 61h56v3h-56z" fill="url(#metal)"/>
+    <path d="M925 64l-42 20h140l-42-20z" fill="#443e33" stroke-width="1.6"/>
+    <path d="M925 64l-28 20h112l-28-20" fill="#232f32"/>
+    <path d="M928 66l-19 15h88l-19-15z" stroke-width=".9"/>
+    <path d="M943 66l-9 15m29-15 9 15" opacity=".45" stroke-width=".9"/>
+    <path d="M883 84h140v5H883z" fill="#735938" stroke-width="1.55"/>
+    <path d="M888 86h130M894 93h118" stroke-width=".75"/>
+    <path d="M890 89l4 7h118l4-7z" fill="#4b4436"/>
+
+    <!-- Metal frame, glazing, and a frosted tube -->
+    <path d="M897 96h112v95H897z" fill="url(#glass)" stroke-width="1.8"/>
+    <path d="M901 96v95m104-95v95m-99-90h94v85h-94z" stroke-width="1.1"/>
+    <path d="M911 122l10-13m-10 23 17-23m59 71 8-11m-15 11 15-20" stroke="#cbe9d9" stroke-opacity=".35"/>
+    <path d="M937 101h32v85h-32z" fill="#f2dfb8" fill-opacity=".09" stroke-opacity=".72"/>
+    <path d="M942 105v77m22-77v77" stroke-width=".7" stroke-opacity=".62"/>
+    <path d="M940 102h26v8h-26zm0 75h26v8h-26z" fill="#745c40"/>
+    <path d="M944 111h18v4h-18zm0 61h18v4h-18z" fill="url(#metal)"/>
+    <g stroke="none">
+      <circle cx="953" cy="118" r="34" fill="url(#light)"/>
+      <circle cx="953" cy="169" r="34" fill="url(#light)"/>
+      <rect x="947" y="116" width="12" height="4" rx="2" fill="#fff4ca"/>
+      <rect x="947" y="167" width="12" height="4" rx="2" fill="#fff4ca"/>
+    </g>
+    <path d="M949 124l-3 6m7-6v8m4-8 3 6m-11 33-3-6m7 6v-8m4 8 3-6" stroke-width=".85"/>
+    <path d="M894 191h118l5 8H889z" fill="#413b30" stroke-width="1.45"/>
+    <path d="M895 196h116m-118 9v3h11v-3m98 0v3h11v-3"/>
+    <path d="M883 199h140v6H883z" fill="#7b6240" stroke-width="1.45"/>
+    <path d="M887 201h132" stroke-width=".9"/>
+  </g>
+
+  <!-- Two independent callouts for the LED locations -->
+  <g fill="none" stroke="#c7a46d" stroke-width="1">
+    <path d="M967 118h63l17-17h35m-115 68h63l17 17h35"/>
+    <circle cx="967" cy="118" r="2.4" fill="#fce0a1"/>
+    <circle cx="967" cy="169" r="2.4" fill="#fce0a1"/>
+    <circle cx="1096" cy="101" r="12"/>
+    <circle cx="1096" cy="186" r="12"/>
+  </g>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="11" text-anchor="middle" fill="#f5d595">
+    <text x="1096" y="105">01</text>
+    <text x="1096" y="190">02</text>
+  </g>
+</svg>
