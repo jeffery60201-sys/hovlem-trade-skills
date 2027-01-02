@@ -1,4 +1,4 @@
-name: Public health
+name: Trade Skills health
 on:
   push:
   pull_request:
