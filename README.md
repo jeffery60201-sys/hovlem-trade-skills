@@ -2,6 +2,8 @@
 
 # HOVLEM Trade Skills
 
+[![Public health](https://github.com/jeffery60201-sys/hovlem-trade-skills/actions/workflows/public-health.yml/badge.svg?branch=main)](https://github.com/jeffery60201-sys/hovlem-trade-skills/actions/workflows/public-health.yml)
+
 **[Try the five-step demo](https://jeffery60201-sys.github.io/hovlem-trade-skills/)** · [繁體中文操作指南](README.zh-TW.md) · [Test results and limits](VERIFICATION.md) · [Trade Studio](https://github.com/jeffery60201-sys/hovlem-agent-os)
 
 A U.S. buyer asks about two LEDs on 1,200 lanterns. Is it a price check or an approved revision? That distinction changes the supplier request, which quotes still qualify, and which documents should match before shipment.
